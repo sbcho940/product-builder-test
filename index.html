@@ -230,6 +230,18 @@
             width: 100%;
         }
 
+        .comments {
+            margin-top: 35px;
+            padding-top: 28px;
+            border-top: 1px solid #eee;
+        }
+
+        .comments h2 {
+            margin: 0 0 18px;
+            color: #333;
+            font-size: 20px;
+        }
+
         body.dark-mode {
             background: linear-gradient(135deg, #17233f, #3a2456);
         }
@@ -289,6 +301,14 @@
             border-color: #52627b;
             background: #111827;
             color: #f8fafc;
+        }
+
+        .dark-mode .comments {
+            border-top-color: #475569;
+        }
+
+        .dark-mode .comments h2 {
+            color: #f1f5f9;
         }
 
         @media (max-width: 600px) {
@@ -372,6 +392,15 @@
 
         <button class="submit-button" type="submit">제휴 문의 보내기</button>
     </form>
+
+    <section class="comments" aria-labelledby="commentsTitle">
+        <h2 id="commentsTitle">💬 댓글</h2>
+        <div id="disqus_thread"></div>
+        <noscript>
+            댓글을 보려면 JavaScript를 활성화해 주세요.
+            <a href="https://disqus.com/?ref_noscript">Disqus 댓글</a>
+        </noscript>
+    </section>
 
 </div>
 
@@ -561,6 +590,15 @@
         document.getElementById("result").textContent =
             "🍀 행운을 빕니다! 총 5게임이 추천되었습니다.";
     }
+
+    (function() {
+        const d = document;
+        const s = d.createElement("script");
+
+        s.src = "https://productbuilder-bgdni2ixaj.disqus.com/embed.js";
+        s.setAttribute("data-timestamp", String(+new Date()));
+        (d.head || d.body).appendChild(s);
+    })();
 
 </script>
 
