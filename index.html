@@ -21,6 +21,7 @@
             background: linear-gradient(135deg, #667eea, #764ba2);
 
             font-family: Arial, "Noto Sans KR", sans-serif;
+            transition: background 0.25s ease, color 0.25s ease;
         }
 
         .container {
@@ -32,6 +33,25 @@
             border-radius: 20px;
 
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            transition: background 0.25s ease, color 0.25s ease;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 0 20px auto;
+            padding: 9px 13px;
+            border: 1px solid #d9dcf5;
+            border-radius: 999px;
+            background: #f5f6ff;
+            color: #4d5fc1;
+            font-size: 14px;
+        }
+
+        .theme-toggle:hover {
+            background: #e9ebff;
+            transform: none;
         }
 
         h1 {
@@ -144,6 +164,47 @@
             font-size: 14px;
         }
 
+        body.dark-mode {
+            background: linear-gradient(135deg, #17233f, #3a2456);
+        }
+
+        .dark-mode .container {
+            background: #1f2937;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .dark-mode h1 {
+            color: #f9fafb;
+        }
+
+        .dark-mode .description,
+        .dark-mode .result {
+            color: #cbd5e1;
+        }
+
+        .dark-mode .game {
+            border-color: #475569;
+            background: #111827;
+        }
+
+        .dark-mode .game-title {
+            color: #e5e7eb;
+        }
+
+        .dark-mode .plus {
+            color: #94a3b8;
+        }
+
+        .dark-mode .theme-toggle {
+            border-color: #52627b;
+            background: #334155;
+            color: #f8fafc;
+        }
+
+        .dark-mode .theme-toggle:hover {
+            background: #475569;
+        }
+
         @media (max-width: 600px) {
 
             .container {
@@ -166,6 +227,10 @@
 <body>
 
 <div class="container">
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+        🌙 다크 모드
+    </button>
 
     <h1>🎱 로또 번호 추천기</h1>
 
@@ -193,6 +258,21 @@
 
 
 <script>
+
+    const themeToggle = document.getElementById("themeToggle");
+
+    function setTheme(isDark) {
+        document.body.classList.toggle("dark-mode", isDark);
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.textContent = isDark ? "☀️ 화이트 모드" : "🌙 다크 모드";
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+    }
+
+    setTheme(localStorage.getItem("theme") === "dark");
+
+    themeToggle.addEventListener("click", () => {
+        setTheme(!document.body.classList.contains("dark-mode"));
+    });
 
     // 로또 번호 색상
     function getNumberColor(number) {
