@@ -164,6 +164,72 @@
             font-size: 14px;
         }
 
+        .partnership-form {
+            margin-top: 35px;
+            padding-top: 28px;
+            border-top: 1px solid #eee;
+        }
+
+        .partnership-form h2 {
+            margin: 0 0 8px;
+            color: #333;
+            font-size: 20px;
+        }
+
+        .partnership-form > p {
+            margin: 0 0 18px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-field.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-field label {
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 8px;
+            outline: none;
+            font: inherit;
+        }
+
+        .form-field input:focus,
+        .form-field textarea:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+        }
+
+        .form-field textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            margin: 20px 0 0;
+            width: 100%;
+        }
+
         body.dark-mode {
             background: linear-gradient(135deg, #17233f, #3a2456);
         }
@@ -205,6 +271,26 @@
             background: #475569;
         }
 
+        .dark-mode .partnership-form {
+            border-top-color: #475569;
+        }
+
+        .dark-mode .partnership-form h2,
+        .dark-mode .form-field label {
+            color: #f1f5f9;
+        }
+
+        .dark-mode .partnership-form > p {
+            color: #cbd5e1;
+        }
+
+        .dark-mode .form-field input,
+        .dark-mode .form-field textarea {
+            border-color: #52627b;
+            background: #111827;
+            color: #f8fafc;
+        }
+
         @media (max-width: 600px) {
 
             .container {
@@ -219,6 +305,10 @@
 
             .numbers {
                 gap: 5px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -253,6 +343,35 @@
     </button>
 
     <div class="result" id="result"></div>
+
+    <form class="partnership-form" action="https://formspree.io/f/mppanjlp" method="POST">
+        <h2>🤝 제휴 문의</h2>
+        <p>협업이나 제휴 제안이 있으시면 아래 양식을 작성해 주세요.</p>
+
+        <div class="form-grid">
+            <div class="form-field">
+                <label for="partnerName">담당자명</label>
+                <input id="partnerName" name="name" type="text" autocomplete="name" required>
+            </div>
+
+            <div class="form-field">
+                <label for="partnerEmail">이메일</label>
+                <input id="partnerEmail" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="form-field full-width">
+                <label for="company">회사명 또는 브랜드명</label>
+                <input id="company" name="company" type="text" autocomplete="organization">
+            </div>
+
+            <div class="form-field full-width">
+                <label for="message">문의 내용</label>
+                <textarea id="message" name="message" required></textarea>
+            </div>
+        </div>
+
+        <button class="submit-button" type="submit">제휴 문의 보내기</button>
+    </form>
 
 </div>
 
